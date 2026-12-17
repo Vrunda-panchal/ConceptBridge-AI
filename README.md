@@ -1,31 +1,148 @@
-# ConceptBridge — Offline
+# ConceptBridge AI
 
-ConceptBridge is a local-first concept explorer. This version does **not** require Lovable AI, Gemini, OpenAI, Supabase, API keys, accounts, or an internet connection while the app is running locally.
+### Explore concepts. Understand connections. Build your learning path.
 
-## What changed
+ConceptBridge AI is an interactive learning assistant designed to help students understand how technical concepts connect. Instead of learning topics in isolation, users can explore the prerequisites, related concepts, applications, and recommended next steps for a subject.
 
-- Replaced the remote AI concept analysis with a built-in offline knowledge base.
-- Added a general offline study scaffold for topics that are not in the built-in knowledge base.
-- Replaced AI-generated quizzes with a local quiz bank and a generic offline quiz for unknown topics.
-- Known concepts, explored topics, readiness and quiz scores are stored in browser `localStorage`.
-- Removed the Supabase authentication requirement from the app.
-- Removed external Google Fonts loading so the app does not request fonts from the internet.
+The project focuses on making learning more structured by helping students identify what they already know, understand knowledge gaps, and plan what to learn next.
 
-## Run locally
+## Key Features
 
-Node.js and npm are required once to install the project dependencies.
+- **Topic Explorer:** Explore subjects such as Machine Learning, Python, Statistics, Linear Algebra, Data Structures, and more.
+- **Prerequisite Mapping:** Discover the foundational concepts required to understand a selected topic.
+- **Concept Relationships:** Explore how different subjects and concepts are connected.
+- **Learning Path:** Get recommended subtopics and suggestions for what to study next.
+- **Real-World Applications:** Understand how concepts are used in practical scenarios.
+- **Learning Readiness:** Mark prerequisites as known and track your readiness for a topic.
+- **Quiz Module:** Test your understanding through topic-based quizzes.
+- **Progress Tracking:** View explored topics, known concepts, and quiz history.
+- **Multiple Explanation Modes:** Choose Beginner, Student, or Advanced mode.
 
-```sh
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React, TypeScript |
+| Framework | TanStack Start, TanStack Router |
+| Build Tool | Vite |
+| Styling | Tailwind CSS |
+| UI Components | Radix UI, Lucide React |
+| Data Storage | Browser Local Storage |
+| Validation | Zod |
+
+## How It Works
+
+1. Enter a topic you want to learn.
+2. Explore its definition, prerequisites, subtopics, and related concepts.
+3. Mark the concepts you already understand.
+4. Review your learning readiness and identify knowledge gaps.
+5. Follow the suggested learning path and test your understanding with quizzes.
+6. Track your learning activity through the progress section.
+
+## Project Architecture
+
+```text
+ConceptBridge-AI/
+│
+├── public/
+│
+├── src/
+│   ├── components/
+│   │   └── ui/
+│   ├── hooks/
+│   ├── integrations/
+│   ├── lib/
+│   │   ├── concept.functions.ts
+│   │   ├── quiz.functions.ts
+│   │   └── offline-data.ts
+│   ├── routes/
+│   ├── router.tsx
+│   ├── server.ts
+│   └── styles.css
+│
+├── drizzle/
+├── supabase/
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/Vrunda-panchal/ConceptBridge-AI.git
+```
+
+**2. Navigate to the project directory**
+
+```bash
+cd ConceptBridge-AI
+```
+
+**3. Install dependencies**
+
+```bash
 npm install
+```
+
+**4. Start the development server**
+
+```bash
 npm run dev
 ```
 
-Then open the local URL shown by Vite, usually `http://localhost:5173`.
+Open the local URL displayed in your terminal (usually `http://localhost:5173`).
 
-After the dependencies are installed, the ConceptBridge features themselves make no external API calls.
+### Available Scripts
 
-## Offline knowledge base
+| Command | Description |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run build` | Creates a production build |
+| `npm run preview` | Previews the production build |
+| `npm run lint` | Runs ESLint |
 
-The built-in knowledge base includes detailed entries for common topics such as Machine Learning, Python, SQL, Statistics, Linear Algebra, Algorithms, Data Structures, Deep Learning, Artificial Intelligence, Organic Chemistry, Music Theory, Financial Accounting, Quantum Mechanics and Constitutional Law.
+## Current Implementation
 
-For an unfamiliar topic, ConceptBridge provides a general local study scaffold rather than an AI-generated answer.
+The uploaded version uses a built-in offline knowledge base and local quiz bank. It does not currently use an external generative AI API such as Gemini or OpenAI.
+
+- Concept information and quiz questions are provided through locally defined data.
+- Unfamiliar topics receive a general study scaffold.
+- Learning progress and quiz information are stored in browser Local Storage.
+- The application does not require external AI API keys to run locally.
+
+## Learning Outcomes
+
+Through this project, I explored:
+
+- Building interactive applications using React and TypeScript.
+- Organizing information into structured knowledge representations.
+- Designing prerequisite and concept relationships.
+- Implementing learning-readiness and progress-tracking logic.
+- Creating reusable UI components and a responsive interface.
+- Working with a modern frontend development stack.
+
+## Future Scope
+
+- Integrate a Large Language Model (LLM) for dynamic concept explanations.
+- Implement Retrieval-Augmented Generation (RAG) using curated educational resources.
+- Generate personalized learning paths based on a student's knowledge level.
+- Add interactive visual concept graphs.
+- Expand quizzes and learning analytics.
+
+## Repository
+
+**GitHub:** [ConceptBridge AI](https://github.com/Vrunda-panchal/ConceptBridge-AI)
+
+---
+
+*Developed as an academic project with a focus on structured learning, concept discovery, and educational technology.*
